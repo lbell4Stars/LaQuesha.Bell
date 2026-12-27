@@ -16,6 +16,7 @@
   <main class="stage" aria-label="Interactive portfolio displayed on a laptop">
     <div class="scene-wrap">
       <img class="scene" src="assets/portfolio-scene.jpg" alt="A laptop on a desk overlooking a city skyline at dusk">
+      <canvas id="rain" aria-hidden="true"></canvas>
       <section class="screen" aria-label="LaQuesha Bell portfolio screen">
         <div class="screen-glow" aria-hidden="true"></div>
         <header class="screen-header">
@@ -29,7 +30,7 @@
           </nav>
           <button class="menu-toggle" aria-label="Open navigation">☰</button>
         </header>
-        <div class="screen-content" id="screenContent" aria-live="polite">
+        <div class="screen-content" id="screenContent" aria-live="polite" tabindex="0" aria-label="Portfolio content. Use the scrollbar or up and down arrow keys to scroll.">
           <section class="page home-page">
             <div class="hero-copy">
               <p class="eyebrow">CREATIVE DIRECTION · ANALYSIS · PROJECT MANAGEMENT / 2026</p>
@@ -41,10 +42,12 @@
             <div class="home-foot"><span>PROJECT MANAGER</span><span>ANALYTICAL THINKER</span><span>TECHNOLOGY BUILDER</span></div>
           </section>
         </div>
+        <div class="screen-scrollbar" id="screenScrollbar" role="scrollbar" aria-label="Portfolio screen scrollbar" aria-controls="screenContent" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="screen-scrollbar-thumb" id="screenScrollbarThumb"></div>
+        </div>
         <footer class="screen-footer"><span>LAQUESHA [Q] BELL</span><span>BUILT WITH PURPOSE · 2026</span><span class="screen-status"><i></i> ONLINE</span></footer>
       </section>
     </div>
-    <canvas id="rain" aria-hidden="true"></canvas>
     <div class="scene-caption"><span>Q / PORTFOLIO</span><span>STRATEGY · INSIGHT · IMPACT</span></div>
   </main>
   <script src="script.js"></script>
