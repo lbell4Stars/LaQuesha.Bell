@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080d">
+  <meta name="description" content="LaQuesha Bell — Business, technology, project leadership and selected work.">
+  <title>LaQuesha Bell | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <main class="stage" aria-label="Interactive portfolio displayed on a laptop">
+    <div class="scene-wrap">
+      <img class="scene" src="assets/portfolio-scene.jpg" alt="A laptop on a desk overlooking a city skyline at dusk">
+      <canvas id="rain" aria-hidden="true"></canvas>
+      <section class="screen" aria-label="LaQuesha Bell portfolio screen">
+        <div class="screen-glow" aria-hidden="true"></div>
+        <header class="screen-header">
+          <a class="brand" href="#home" data-page="home">LaQuesha Bell<span>BUSINESS · TECHNOLOGY · PEOPLE</span></a>
+          <nav class="nav" aria-label="Portfolio navigation">
+            <button class="nav-btn active" data-page="home">Home</button>
+            <button class="nav-btn" data-page="vision">Vision</button>
+            <button class="nav-btn" data-page="projects">Projects</button>
+            <button class="nav-btn" data-page="about">About</button>
+            <button class="nav-btn" data-page="contact">Contact</button>
+          </nav>
+          <button class="menu-toggle" aria-label="Open navigation">☰</button>
+        </header>
+        <div class="screen-content" id="screenContent" aria-live="polite" tabindex="0" aria-label="Portfolio content. Use the scrollbar or up and down arrow keys to scroll.">
+          <section class="page home-page">
+            <div class="hero-copy">
+              <p class="eyebrow">CREATIVE DIRECTION · ANALYSIS · PROJECT MANAGEMENT / 2026</p>
+              <h1>Strategy.<br>Insight.<br><em>Impact.</em></h1>
+              <p class="intro">I connect the details, recognize patterns, and bring people and projects together to make work better.</p>
+              <button class="gold-button" data-page="projects">Explore selected work <span>↗</span></button>
+            </div>
+            <div class="hero-mark" aria-hidden="true"><span>Q</span><i>✳</i></div>
+            <div class="home-foot"><span>PROJECT MANAGER</span><span>ANALYTICAL THINKER</span><span>TECHNOLOGY BUILDER</span></div>
+          </section>
+        </div>
+        <div class="screen-scrollbar" id="screenScrollbar" role="scrollbar" aria-label="Portfolio screen scrollbar" aria-controls="screenContent" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="screen-scrollbar-thumb" id="screenScrollbarThumb"></div>
+        </div>
+        <footer class="screen-footer"><span>LAQUESHA [Q] BELL</span><span>BUILT WITH PURPOSE · 2026</span><span class="screen-status"><i></i> ONLINE</span></footer>
+      </section>
+    </div>
+    <div class="scene-caption"><span>Q / PORTFOLIO</span><span>STRATEGY · INSIGHT · IMPACT</span></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
