@@ -15,11 +15,13 @@ I'm naturally curious, analytical, and resourceful. I like asking questions, inv
 I approach projects by understanding the problem first, organizing the moving pieces, identifying dependencies, and finding a practical path forward. I value clear communication, accountability, collaboration, and solutions that serve the people actually using them.
 
 ### Featured Work
-01 | OneTouch
+1 | OneTouch
 An application project demonstrating my ability to translate an idea into a functional technology solution.
-02 | BeatDrop
+
+2 | BeatDrop
 An interactive application project highlighting creative thinking, user experience, and technical problem-solving.
-03 | Tecla
+
+3 | Tecla
 A technology project showcasing application development, solution design, and the connection between functionality and user needs.
 
 ### Writing
