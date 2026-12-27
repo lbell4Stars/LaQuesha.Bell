@@ -1,6 +1,11 @@
 const content = document.getElementById('screenContent');
+const scrollTrack = document.getElementById('screenScrollbar');
+const scrollThumb = document.getElementById('screenScrollbarThumb');
 const navButtons = [...document.querySelectorAll('.nav-btn')];
 const nav = document.querySelector('.nav');
+let scrollbarDragOffset=0,scrollbarDragging=false;
+function syncScrollbar(){const scrollable=content.scrollHeight-content.clientHeight;if(scrollable<=0){scrollTrack.hidden=true;return;}scrollTrack.hidden=false;const trackHeight=scrollTrack.clientHeight;if(trackHeight<=0)return;const thumbHeight=Math.min(trackHeight,Math.max(18,trackHeight*content.clientHeight/content.scrollHeight)),maxThumbTop=trackHeight-thumbHeight,progress=content.scrollTop/scrollable;scrollThumb.style.height=`${thumbHeight}px`;scrollThumb.style.top=`${maxThumbTop*progress}px`;scrollTrack.setAttribute('aria-valuenow',String(Math.round(progress*100)));}
+function dragScrollbarTo(event){const trackRect=scrollTrack.getBoundingClientRect(),thumbHeight=scrollThumb.offsetHeight,maxThumbTop=trackRect.height-thumbHeight;if(maxThumbTop<=0)return;const thumbTop=Math.max(0,Math.min(maxThumbTop,event.clientY-trackRect.top-scrollbarDragOffset));content.scrollTop=(thumbTop/maxThumbTop)*(content.scrollHeight-content.clientHeight);}
 const pages = {
   home: `<section class="page home-page"><div class="hero-copy"><p class="eyebrow">CREATIVE DIRECTION · ANALYSIS · PROJECT MANAGEMENT / 2026</p><h1>Strategy.<br>Insight.<br><em>Impact.</em></h1><p class="intro">I connect the details, recognize patterns, and bring people and projects together to make work better.</p><button class="gold-button" data-page="projects">Explore selected work <span>↗</span></button></div><div class="hero-mark" aria-hidden="true"><span>Q</span><i>✳</i></div><div class="home-foot"><span>PROJECT MANAGER</span><span>ANALYTICAL THINKER</span><span>TECHNOLOGY BUILDER</span></div></section>`,
   vision: `<section class="page"><p class="section-kicker">THE APPROACH</p><h2>Vision that drives<br>excellence.</h2><p class="page-lead">I bring people, processes, information and technology together to move meaningful work forward.</p><div class="vision-grid"><article class="info-card"><span class="symbol">✳</span><h3>Project leadership</h3><p>Organizing people, priorities, timelines, and deliverables so work keeps moving.</p></article><article class="info-card"><span class="symbol">⌁</span><h3>Business analysis</h3><p>Finding connections, asking better questions, and turning information into action.</p></article><article class="info-card"><span class="symbol">▦</span><h3>Data & technology</h3><p>Using data and practical technology to understand problems and improve experiences.</p></article><article class="info-card"><span class="symbol">✧</span><h3>Quality mindset</h3><p>Reviewing the details, testing what matters, and making the final result stronger.</p></article></div></section>`,
@@ -19,24 +24,43 @@ function showPage(page){
   content.innerHTML=pages[page];
   navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
   content.scrollTop=0;
+  syncScrollbar();
 }
 function showProject(key){
   const p=projects[key]; if(!p)return;
   navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page==='projects'));
   content.innerHTML=`<section class="page project-view"><div class="project-toolbar"><span>${p.name.toUpperCase()} / LIVE PROJECT</span><div style="display:flex;gap:6px"><a class="back-btn" href="${p.url}" target="_blank" rel="noreferrer" style="text-decoration:none">Open ↗</a><button class="back-btn" data-page="projects">← Back</button></div></div><iframe class="project-frame" title="${p.name} project" src="${p.url}" loading="lazy" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></section>`;
   content.scrollTop=0;
+  syncScrollbar();
 }
 document.addEventListener('click',e=>{
   const page=e.target.closest('[data-page]'); if(page){e.preventDefault();showPage(page.dataset.page);return;}
   const project=e.target.closest('[data-project]');if(project){showProject(project.dataset.project);return;}
 });
 document.querySelector('.menu-toggle').addEventListener('click',()=>nav.classList.toggle('open'));
+content.addEventListener('keydown',event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();content.scrollBy({top:event.key==='ArrowDown'?36:-36,behavior:'smooth'});}});
+content.addEventListener('scroll',syncScrollbar,{passive:true});
+scrollTrack.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();scrollbarDragging=true;const thumbRect=scrollThumb.getBoundingClientRect();scrollbarDragOffset=event.target===scrollThumb?event.clientY-thumbRect.top:thumbRect.height/2;scrollTrack.classList.add('dragging');scrollTrack.setPointerCapture(event.pointerId);dragScrollbarTo(event);});
+scrollTrack.addEventListener('pointermove',event=>{if(scrollbarDragging)dragScrollbarTo(event);});
+scrollTrack.addEventListener('pointerup',()=>{scrollbarDragging=false;scrollTrack.classList.remove('dragging');});
+scrollTrack.addEventListener('pointercancel',()=>{scrollbarDragging=false;scrollTrack.classList.remove('dragging');});
+scrollTrack.addEventListener('keydown',event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();content.scrollBy({top:event.key==='ArrowDown'?36:-36,behavior:'smooth'});}});
+window.addEventListener('resize',syncScrollbar);
 showPage('home');
 
 // Procedural rain: continuous wind-slanted streaks at multiple depths.
-const canvas=document.getElementById('rain'),ctx=canvas.getContext('2d');
+const canvas=document.getElementById('rain'),ctx=canvas.getContext('2d'),scene=document.querySelector('.scene-wrap');
+// Normalized image coordinates keep rain within clear panes, behind the frames and foreground.
+const windowPanes=[
+  {left:.148,top:0,width:.132,height:.151},
+  {left:.439,top:0,width:.270,height:.151},
+  {left:.846,top:0,width:.023,height:.151},
+  {left:.148,top:.18,width:.05,height:.07},
+  {left:.846,top:.16,width:.023,height:.12}
+];
 let w=0,h=0,drops=[];const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);drops=Array.from({length:Math.max(75,Math.round(w*h/9500))},()=>makeDrop(true));}
-function makeDrop(initial=false){const depth=Math.random();return{x:Math.random()*w,y:initial?Math.random()*h:-20-Math.random()*h*.15,len:8+depth*22,speed:5+depth*12,alpha:.08+depth*.24,width:.45+depth*.8,drift:1.1+depth*2.1};}
-function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<drops.length;i++){const d=drops[i];ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-d.drift,d.y+d.len);ctx.strokeStyle=`rgba(205,218,238,${d.alpha})`;ctx.lineWidth=d.width;ctx.lineCap='round';ctx.stroke();d.x-=d.drift;d.y+=d.speed;if(d.y>h+30||d.x<-30)drops[i]=makeDrop();}if(!reduced)requestAnimationFrame(draw);}
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,2),rect=scene.getBoundingClientRect();w=rect.width;h=rect.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);drops=Array.from({length:Math.max(75,Math.round(w*h/9500))},()=>makeDrop(true));}
+function chooseWindowPane(){let target=Math.random()*windowPanes.reduce((area,pane)=>area+pane.width*pane.height,0);for(const pane of windowPanes){target-=pane.width*pane.height;if(target<0)return pane;}return windowPanes[0];}
+function makeDrop(initial=false){const depth=Math.random(),pane=chooseWindowPane();return{x:(pane.left+Math.random()*pane.width)*w,y:initial?(pane.top+Math.random()*pane.height)*h:pane.top*h-20-Math.random()*h*.15,pane,len:8+depth*22,speed:5+depth*12,alpha:.08+depth*.24,width:.45+depth*.8,drift:1.1+depth*2.1};}
+function draw(){ctx.clearRect(0,0,w,h);ctx.save();ctx.beginPath();for(const pane of windowPanes)ctx.rect(pane.left*w,pane.top*h,pane.width*w,pane.height*h);ctx.clip();for(let i=0;i<drops.length;i++){const d=drops[i];ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-d.drift,d.y+d.len);ctx.strokeStyle=`rgba(205,218,238,${d.alpha})`;ctx.lineWidth=d.width;ctx.lineCap='round';ctx.stroke();d.x-=d.drift;d.y+=d.speed;if(d.y>(d.pane.top+d.pane.height)*h+30||d.x<d.pane.left*w-30||d.x>(d.pane.left+d.pane.width)*w+30)drops[i]=makeDrop();}ctx.restore();if(!reduced)requestAnimationFrame(draw);}
 resize();if(reduced){draw();}else{draw();}window.addEventListener('resize',resize);
