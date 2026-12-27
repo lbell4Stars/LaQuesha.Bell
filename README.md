@@ -17,10 +17,8 @@ I approach projects by understanding the problem first, organizing the moving pi
 ### Featured Work
 01 | OneTouch
 An application project demonstrating my ability to translate an idea into a functional technology solution.
-
 02 | BeatDrop
 An interactive application project highlighting creative thinking, user experience, and technical problem-solving.
-
 03 | Tecla
 A technology project showcasing application development, solution design, and the connection between functionality and user needs.
 
