@@ -1,28 +1,47 @@
-Amir Husseini
+# LaQuesha [Q] Bell
+**Analyst | Project Coordinator | IT Help Desk**
 
-Full-stack developer - 
+### Role Description
+I connect business needs with technology solutions. My background spans business analysis, project coordination, technical support, operations, and data analysis. I enjoy understanding how systems work, identifying opportunities for improvement, and turning complex problems into practical solutions.
 
-Role Description: 
+### What I Built
+I like building things that make work easier, smarter, and more connected.
 
-What I built: Overview of what I like to build . . .
+From interactive applications and workflow tools to data-driven solutions, I enjoy taking an idea, breaking it down, and figuring out how to bring it to life. I'm particularly interested in connecting systems, automating repetitive processes, improving user experiences, and making information easier to understand and act on.
 
-How I work: 
+### How I Work
+I'm naturally curious, analytical, and resourceful. I like asking questions, investigating problems, and connecting information that others might overlook.
 
+I approach projects by understanding the problem first, organizing the moving pieces, identifying dependencies, and finding a practical path forward. I value clear communication, accountability, collaboration, and solutions that serve the people actually using them.
 
-Featured Work:
-1- 
-2- 
-3-
-4- 
+### Featured Work
+1. **OneTouch** — Interactive application project.
+2. **BeatDrop** — Interactive technology and application project.
+3. **Tecla** — Featured technology project.
 
-Featured Work:
+### Writing
+- Business and technical documentation
+- Project plans and workflow documentation
+- Process improvement recommendations
+- Requirements and functional documentation
+- Data analysis and project reporting
 
+### Credentials
+- **B.A. Business Administration** — Project Management Focus
+- **i.c.stars Milwaukee** — Technology Training & Professional Project Experience
+- Professional experience in telecommunications, technical support, data analysis, and team leadership.
 
-Writing:
+### Tech Stack
+**Data & Analytics:** SQL, Advanced Excel, Pivot Tables, VLOOKUP, Tableau, Metabase
 
-Credentials: 
+**Project & Collaboration:** Jira, GitHub, Microsoft Teams, Agile, Scrum, Waterfall
 
-Tech Stack:
+**Development & Integration:** JavaScript, React, HTML, CSS, REST APIs, Postman, VS Code
 
-Email - LinkedIn - Milwaukee, WI
- 
+**Business & Enterprise Systems:** Salesforce, Workday, ServiceNow project experience, NICE IEX, Verint
+
+**AI & Automation:** Microsoft Copilot, Claude API, workflow automation concepts
+
+---
+
+[Email](mailto:laqueshabell@gmail.com) · [LinkedIn](https://www.linkedin.com/in/queshabell/) · Milwaukee, WI
