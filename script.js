@@ -259,7 +259,7 @@ const pages = {
         </a>
 
         <a
-          href="https://docs.google.com/document/d/1wXCWg9iyIzkGT_9hG7AsPFH0OGw1FbUT/edit?usp=sharing"
+          href="https://docs.google.com/document/d/1wXCgW9iyIzkGT_9hG7AsPFH0OGw1FbUT/edit?usp=sharing&ouid=117804450004729346311&rtpof=true&sd=true"
           target="_blank"
           rel="noreferrer"
         >
@@ -439,90 +439,3 @@ scrollTrack.addEventListener('keydown', event => {
 window.addEventListener('resize', syncScrollbar);
 
 showPage('home');
-
-// Procedural rain animation
-const canvas = document.getElementById('rain');
-const ctx = canvas.getContext('2d');
-
-let w = 0;
-let h = 0;
-let drops = [];
-
-const reduced = window.matchMedia(
-  '(prefers-reduced-motion: reduce)'
-).matches;
-
-function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  w = innerWidth;
-  h = innerHeight;
-
-  canvas.width = w * dpr;
-  canvas.height = h * dpr;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  drops = Array.from(
-    { length: Math.max(75, Math.round(w * h / 9500)) },
-    () => makeDrop(true)
-  );
-}
-
-function makeDrop(initial = false) {
-  const depth = Math.random();
-
-  return {
-    x: Math.random() * w,
-    y: initial ? Math.random() * h : -20 - Math.random() * h * 0.15,
-    len: 8 + depth * 22,
-    speed: 8 + depth * 18,
-    alpha: 0.08 + depth * 0.24,
-    width: 0.45 + depth * 0.8,
-    drift: 1.1 + depth * 2.1
-  };
-}
-
-function draw() {
-  ctx.clearRect(0, 0, w, h);
-
-  for (let i = 0; i < drops.length; i++) {
-    const drop = drops[i];
-
-    ctx.beginPath();
-    ctx.moveTo(drop.x, drop.y);
-
-    ctx.lineTo(
-      drop.x - drop.drift,
-      drop.y + drop.len
-    );
-
-    ctx.strokeStyle =
-      `rgba(205,218,238,${drop.alpha})`;
-
-    ctx.lineWidth = drop.width;
-    ctx.lineCap = 'round';
-    ctx.stroke();
-
-    drop.x -= drop.drift;
-    drop.y += drop.speed;
-
-    if (drop.y > h + 30 || drop.x < -30) {
-      drops[i] = makeDrop();
-    }
-  }
-
-  if (!reduced) {
-    requestAnimationFrame(draw);
-  }
-}
-
-resize();
-
-if (reduced) {
-  draw();
-} else {
-  draw();
-}
-
-window.addEventListener('resize', resize);
