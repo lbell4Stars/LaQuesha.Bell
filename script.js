@@ -49,18 +49,9 @@ window.addEventListener('resize',syncScrollbar);
 showPage('home');
 
 // Procedural rain: continuous wind-slanted streaks at multiple depths.
-const canvas=document.getElementById('rain'),ctx=canvas.getContext('2d'),scene=document.querySelector('.scene-wrap');
-// Normalized image coordinates keep rain within clear panes, behind the frames and foreground.
-const windowPanes=[
-  {left:.148,top:0,width:.132,height:.151},
-  {left:.439,top:0,width:.270,height:.151},
-  {left:.846,top:0,width:.023,height:.151},
-  {left:.148,top:.18,width:.05,height:.07},
-  {left:.846,top:.16,width:.023,height:.12}
-];
+const canvas=document.getElementById('rain'),ctx=canvas.getContext('2d');
 let w=0,h=0,drops=[];const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function resize(){const dpr=Math.min(window.devicePixelRatio||1,2),rect=scene.getBoundingClientRect();w=rect.width;h=rect.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);drops=Array.from({length:Math.max(75,Math.round(w*h/9500))},()=>makeDrop(true));}
-function chooseWindowPane(){let target=Math.random()*windowPanes.reduce((area,pane)=>area+pane.width*pane.height,0);for(const pane of windowPanes){target-=pane.width*pane.height;if(target<0)return pane;}return windowPanes[0];}
-function makeDrop(initial=false){const depth=Math.random(),pane=chooseWindowPane();return{x:(pane.left+Math.random()*pane.width)*w,y:initial?(pane.top+Math.random()*pane.height)*h:pane.top*h-20-Math.random()*h*.15,pane,len:8+depth*22,speed:5+depth*12,alpha:.08+depth*.24,width:.45+depth*.8,drift:1.1+depth*2.1};}
-function draw(){ctx.clearRect(0,0,w,h);ctx.save();ctx.beginPath();for(const pane of windowPanes)ctx.rect(pane.left*w,pane.top*h,pane.width*w,pane.height*h);ctx.clip();for(let i=0;i<drops.length;i++){const d=drops[i];ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-d.drift,d.y+d.len);ctx.strokeStyle=`rgba(205,218,238,${d.alpha})`;ctx.lineWidth=d.width;ctx.lineCap='round';ctx.stroke();d.x-=d.drift;d.y+=d.speed;if(d.y>(d.pane.top+d.pane.height)*h+30||d.x<d.pane.left*w-30||d.x>(d.pane.left+d.pane.width)*w+30)drops[i]=makeDrop();}ctx.restore();if(!reduced)requestAnimationFrame(draw);}
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);drops=Array.from({length:Math.max(75,Math.round(w*h/9500))},()=>makeDrop(true));}
+function makeDrop(initial=false){const depth=Math.random();return{x:Math.random()*w,y:initial?Math.random()*h:-20-Math.random()*h*.15,len:8+depth*22,speed:8+depth*18,alpha:.08+depth*.24,width:.45+depth*.8,drift:1.1+depth*2.1};}
+function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<drops.length;i++){const d=drops[i];ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-d.drift,d.y+d.len);ctx.strokeStyle=`rgba(205,218,238,${d.alpha})`;ctx.lineWidth=d.width;ctx.lineCap='round';ctx.stroke();d.x-=d.drift;d.y+=d.speed;if(d.y>h+30||d.x<-30)drops[i]=makeDrop();}if(!reduced)requestAnimationFrame(draw);}
 resize();if(reduced){draw();}else{draw();}window.addEventListener('resize',resize);
