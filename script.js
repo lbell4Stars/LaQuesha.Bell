@@ -11,7 +11,7 @@ let scrollbarDragging = false;
 function syncScrollbar() {
   const scrollable = content.scrollHeight - content.clientHeight;
 
-  if (scrollable <= 0) {
+  if (scrollable <= 1) {
     scrollTrack.hidden = true;
     return;
   }
