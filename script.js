@@ -243,7 +243,7 @@ const pages = {
         </a>
 
         <a
-          href="https://docs.google.com/document/d/19qMQOMKOtX7RdspWfdqqNnwVXrkDj_ea/edit?ouid=117804450004729346311&rtpof=true&sd=true&usp=sharing"
+          href="https://drive.google.com/file/d/1l6k8JL4E5uErcyA9mVjSyEmVKXApSrT2/view?usp=sharing"
           target="_blank"
           rel="noreferrer"
         >
@@ -251,7 +251,7 @@ const pages = {
         </a>
 
         <a
-          href="https://docs.google.com/document/d/1bDnqAYiGBADvcpfDg38RA6L4-C6jZ0P3/edit?ouid=117804450004729346311&rtpof=true&sd=true&usp=sharing"
+          href="https://drive.google.com/file/d/1iWqA1PKF71fmWb4m8VSFw1XR-CBauawD/view?usp=sharing"
           target="_blank"
           rel="noreferrer"
         >
@@ -259,7 +259,7 @@ const pages = {
         </a>
 
         <a
-          href="https://docs.google.com/document/d/1wXCgW9iyIzkGT_9hG7AsPFH0OGw1FbUT/edit?usp=sharing&ouid=117804450004729346311&rtpof=true&sd=true"
+          href="https://drive.google.com/file/d/1l530hMM1cxSzh_zRTZCJnU3VjTBsak2v/view?usp=sharing"
           target="_blank"
           rel="noreferrer"
         >
